@@ -48,6 +48,7 @@ window.onload = () => {
     }, 1800);
 
     setupInputDigitLimits();
+    renderImcQuickPhrase();
     updateRapidoPreview();
     syncFooterActions();
     render();

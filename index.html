@@ -152,44 +152,54 @@
             </div>
 
             <!-- Área IMC -->
-            <div id="imc-container" class="settings-container">
-                <div class="settings-inner inline-create-inner">
-                    <h2 style="color: var(--text-main);">Calculadora de IMC</h2>
+            <div id="imc-container" class="settings-container imc-screen-container">
+                <div class="settings-inner inline-create-inner imc-layout-inner">
+                    <div class="imc-main-fields">
+                        <h2 style="color: var(--text-main);">Calculadora de IMC</h2>
 
-                    <div class="input-clear-wrapper">
-                        <input type="text" id="imc-peso" placeholder="Peso (kg) - ex: 80.5" inputmode="decimal" autocomplete="off">
-                        <button class="input-clear-btn" id="btn-clear-peso" tabindex="-1" onclick="clearInput('imc-peso', 'btn-clear-peso')" title="Limpar" type="button">✕</button>
-                    </div>
-
-                    <div class="input-clear-wrapper">
-                        <input type="text" id="imc-altura" placeholder="Altura (m) - ex: 1.75" inputmode="decimal" autocomplete="off">
-                        <button class="input-clear-btn" id="btn-clear-altura" tabindex="-1" onclick="clearInput('imc-altura', 'btn-clear-altura')" title="Limpar" type="button">✕</button>
-                    </div>
-                    
-                    <div id="imc-resultado" class="imc-resultado-box">
-                        <div id="imc-valor" class="imc-valor-text">--</div>
-                        <div id="imc-classificacao" class="imc-classificacao-text">Informe o peso e a altura</div>
-                    </div>
-
-                    <div class="imc-bar-wrapper">
-                        <div class="imc-bar-track">
-                            <div id="imc-bar-marker" class="imc-bar-marker"></div>
+                        <div class="input-clear-wrapper">
+                            <input type="text" id="imc-peso" placeholder="Peso (kg) - ex: 80.5" inputmode="decimal" autocomplete="off">
+                            <button class="input-clear-btn" id="btn-clear-peso" tabindex="-1" onclick="clearInput('imc-peso', 'btn-clear-peso')" title="Limpar" type="button">✕</button>
                         </div>
-                        <div class="imc-bar-legend">
-                            <span>18.5</span>
-                            <span>25</span>
-                            <span>30</span>
-                            <span>35</span>
-                            <span>40</span>
+
+                        <div class="input-clear-wrapper">
+                            <input type="text" id="imc-altura" placeholder="Altura (m) - ex: 1.75" inputmode="decimal" autocomplete="off">
+                            <button class="input-clear-btn" id="btn-clear-altura" tabindex="-1" onclick="clearInput('imc-altura', 'btn-clear-altura')" title="Limpar" type="button">✕</button>
+                        </div>
+                        
+                        <div id="imc-resultado" class="imc-resultado-box">
+                            <div id="imc-valor" class="imc-valor-text">--</div>
+                            <div id="imc-classificacao" class="imc-classificacao-text">Informe o peso e a altura</div>
+                        </div>
+
+                        <div class="imc-bar-wrapper">
+                            <div class="imc-bar-track">
+                                <div id="imc-bar-marker" class="imc-bar-marker"></div>
+                            </div>
+                            <div class="imc-bar-legend">
+                                <span>18.5</span>
+                                <span>25</span>
+                                <span>30</span>
+                                <span>35</span>
+                                <span>40</span>
+                            </div>
+                        </div>
+
+                        <!-- Botão da frase pronta selecionada (sem o valor do IMC) -->
+                        <div class="glow-wrapper card-wrapper imc-quick-phrase-wrap" id="imc-quick-phrase-wrap" style="--glow-color: #007AFF;">
+                            <button type="button" class="glow-inner card-content imc-quick-phrase-btn" id="btn-imc-quick-phrase">
+                                <div class="imc-quick-phrase-title" id="imc-quick-phrase-title">Nenhuma frase selecionada</div>
+                                <div class="imc-quick-phrase-text" id="imc-quick-phrase-text">Use o botão no rodapé para escolher um texto pronto</div>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="imc-fonte">Fonte dos cálculos: Organização Mundial da Saúde (OMS)</div>
-
-                    <div class="imc-descricao">
-                        Segundo a Organização Mundial da Saúde (OMS), o Índice de Massa Corporal (IMC) é calculado dividindo o <strong>peso (em quilogramas)</strong> pela <strong>altura ao quadrado (em metros)</strong>:
-                        <br><br>
-                        <strong>Fórmula:</strong> IMC = Peso ÷ (Altura × Altura)
+                    <!-- Texto resumido fixo na parte de baixo da tela IMC -->
+                    <div class="imc-bottom-note">
+                        <div class="imc-fonte">Fonte: Organização Mundial da Saúde (OMS)</div>
+                        <div class="imc-descricao">
+                            <strong>Fórmula OMS:</strong> IMC = Peso (kg) ÷ Altura² (m)
+                        </div>
                     </div>
                 </div>
             </div>
@@ -247,9 +257,10 @@
             </div>
         </main>
 
-        <!-- Footer flexível: Criar e Editar apenas quando o slider está em TEXTO -->
+        <!-- Footer flexível -->
         <footer id="app-footer" class="app-footer">
             <div class="footer-context-actions is-hidden" id="footer-context-actions">
+                <!-- Ações da aba TEXTO -->
                 <div class="glow-wrapper footer-flex-btn" id="wrap-create" style="--glow-color: #007AFF;">
                     <button id="btn-create" class="glow-inner mac-btn footer-action-btn" type="button">
                         <svg class="create-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -260,6 +271,11 @@
                 <div class="glow-wrapper footer-flex-btn" id="wrap-edit" style="--glow-color: #AF52DE;">
                     <button id="btn-edit" class="glow-inner mac-btn footer-action-btn" type="button">Editar</button>
                 </div>
+
+                <!-- Ação da aba IMC: Escolher frase pronta -->
+                <div class="glow-wrapper footer-flex-btn is-hidden" id="wrap-imc-phrase" style="--glow-color: #007AFF;">
+                    <button id="btn-imc-choose-phrase" class="glow-inner mac-btn footer-action-btn" type="button">Escolher frase</button>
+                </div>
             </div>
 
             <div class="glow-wrapper footer-settings-wrapper" style="--glow-color: #8E8E93;">
@@ -268,6 +284,18 @@
                 </button>
             </div>
         </footer>
+    </div>
+
+    <!-- Modal de Escolha da Frase Pronta no IMC -->
+    <div id="imc-phrase-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeImcPhraseModal()"></div>
+        <div class="modal-content mac-window imc-phrase-modal-window">
+            <h2>Escolher Frase Pronta</h2>
+            <div id="imc-phrase-options" class="imc-phrase-options-list"></div>
+            <div class="glow-wrapper" style="--glow-color: #8e8e93; width: 100%;">
+                <button class="glow-inner mac-btn" onclick="closeImcPhraseModal()" type="button">Fechar</button>
+            </div>
+        </div>
     </div>
 
     <!-- Modal de Confirmação -->

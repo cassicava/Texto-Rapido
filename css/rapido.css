@@ -179,7 +179,7 @@
     background: transparent;
     padding: 10px 8px;
     border-radius: 999px;
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: var(--text-muted);
     cursor: pointer;
@@ -188,6 +188,11 @@
     justify-content: center;
     transition: color 0.22s ease, transform 0.15s ease;
     white-space: nowrap;
+}
+
+.rapido-line-btn svg {
+    width: 20px;
+    height: 20px;
 }
 
 .rapido-line-btn.active {

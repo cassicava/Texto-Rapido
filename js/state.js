@@ -25,6 +25,7 @@ const filterBar = document.getElementById('filter-bar');
 
 const wrapCreate = document.getElementById('wrap-create');
 const wrapEdit = document.getElementById('wrap-edit');
+const wrapImcPhrase = document.getElementById('wrap-imc-phrase');
 const wrapBack = document.getElementById('wrap-back');
 const wrapModeSlider = document.getElementById('wrap-mode-slider');
 const modeSlider = document.getElementById('mode-slider');
@@ -63,19 +64,26 @@ function triggerCopyFeedback(color) {
 function syncFooterActions() {
     if (!footerContextActions) return;
 
-    const isTextList = (activeTopTab === 'text' && currentMode === 'list');
-    footerContextActions.classList.toggle('is-hidden', !isTextList);
+    const isListMode = (currentMode === 'list');
+    const isTextList = (activeTopTab === 'text' && isListMode);
+    const isImcScreen = (activeTopTab === 'imc' && isListMode);
 
-    if (!isTextList) return;
+    footerContextActions.classList.toggle('is-hidden', !isTextList && !isImcScreen);
 
-    if (isEditMode) {
-        wrapCreate.classList.add('hide-footer-btn');
-        btnEdit.innerText = 'Concluído';
-        btnEdit.parentElement.style.setProperty('--glow-color', '#34C759');
-    } else {
-        wrapCreate.classList.remove('hide-footer-btn');
-        btnEdit.innerText = 'Editar';
-        btnEdit.parentElement.style.setProperty('--glow-color', '#AF52DE');
+    wrapCreate.classList.toggle('is-hidden', !isTextList || isEditMode);
+    wrapEdit.classList.toggle('is-hidden', !isTextList);
+    if (wrapImcPhrase) {
+        wrapImcPhrase.classList.toggle('is-hidden', !isImcScreen);
+    }
+
+    if (isTextList) {
+        if (isEditMode) {
+            btnEdit.innerText = 'Concluído';
+            btnEdit.parentElement.style.setProperty('--glow-color', '#34C759');
+        } else {
+            btnEdit.innerText = 'Editar';
+            btnEdit.parentElement.style.setProperty('--glow-color', '#AF52DE');
+        }
     }
 }
 
@@ -108,6 +116,7 @@ function setTopTab(tab) {
         if (typeof updateRapidoPreview === 'function') updateRapidoPreview();
     } else if (tab === 'imc') {
         imcContainer.classList.add('active');
+        if (typeof renderImcQuickPhrase === 'function') renderImcQuickPhrase();
         setTimeout(() => {
             const pesoEl = document.getElementById('imc-peso');
             if (pesoEl) pesoEl.focus();

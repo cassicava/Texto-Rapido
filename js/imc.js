@@ -1,3 +1,89 @@
+let imcSelectedPhraseId = Number(localStorage.getItem('ubs-imc-phrase-id')) || (texts[0]?.id ?? null);
+
+const imcPhraseModal = document.getElementById('imc-phrase-modal');
+const imcPhraseOptionsEl = document.getElementById('imc-phrase-options');
+const btnImcChoosePhrase = document.getElementById('btn-imc-choose-phrase');
+const btnImcQuickPhrase = document.getElementById('btn-imc-quick-phrase');
+const imcQuickPhraseWrap = document.getElementById('imc-quick-phrase-wrap');
+const imcQuickPhraseTitle = document.getElementById('imc-quick-phrase-title');
+const imcQuickPhraseText = document.getElementById('imc-quick-phrase-text');
+
+function getSelectedImcPhrase() {
+    if (!texts.length) return null;
+    let found = texts.find((t) => t.id === imcSelectedPhraseId);
+    if (!found) {
+        found = texts[0];
+        imcSelectedPhraseId = found.id;
+        localStorage.setItem('ubs-imc-phrase-id', String(imcSelectedPhraseId));
+    }
+    return found;
+}
+
+function renderImcQuickPhrase() {
+    if (!imcQuickPhraseTitle || !imcQuickPhraseText) return;
+    const item = getSelectedImcPhrase();
+
+    if (!item) {
+        imcQuickPhraseTitle.textContent = 'Nenhum texto disponível';
+        imcQuickPhraseText.textContent = 'Crie um texto na aba TEXTO para usar aqui';
+        imcQuickPhraseWrap.style.setProperty('--glow-color', '#8E8E93');
+        return;
+    }
+
+    imcQuickPhraseTitle.textContent = item.title;
+    imcQuickPhraseText.textContent = item.text;
+    imcQuickPhraseWrap.style.setProperty('--glow-color', item.color || '#007AFF');
+}
+
+window.openImcPhraseModal = function() {
+    if (!imcPhraseModal || !imcPhraseOptionsEl) return;
+    const current = getSelectedImcPhrase();
+
+    if (!texts.length) {
+        imcPhraseOptionsEl.innerHTML = '<p style="color: var(--text-muted); padding: 12px;">Nenhum texto cadastrado na aba TEXTO.</p>';
+    } else {
+        imcPhraseOptionsEl.innerHTML = texts.map((item) => {
+            const isSelected = current && current.id === item.id;
+            return `
+                <button type="button" class="imc-phrase-option-btn ${isSelected ? 'selected' : ''}" style="--item-color: ${item.color || '#007AFF'};" onclick="selectImcPhrase(${item.id})">
+                    <div class="imc-phrase-option-title">${item.title}</div>
+                    <div class="imc-phrase-option-text">${item.text}</div>
+                </button>
+            `;
+        }).join('');
+    }
+
+    imcPhraseModal.classList.add('active');
+};
+
+window.closeImcPhraseModal = function() {
+    if (imcPhraseModal) {
+        imcPhraseModal.classList.remove('active');
+    }
+};
+
+window.selectImcPhrase = function(id) {
+    imcSelectedPhraseId = id;
+    localStorage.setItem('ubs-imc-phrase-id', String(id));
+    renderImcQuickPhrase();
+    closeImcPhraseModal();
+};
+
+if (btnImcChoosePhrase) {
+    btnImcChoosePhrase.addEventListener('click', openImcPhraseModal);
+}
+
+if (btnImcQuickPhrase) {
+    btnImcQuickPhrase.addEventListener('click', () => {
+        const item = getSelectedImcPhrase();
+        if (!item) return;
+
+        navigator.clipboard.writeText(item.text).then(() => {
+            triggerCopyFeedback(item.color || '#007AFF');
+        });
+    });
+}
+
 function setupInputDigitLimits() {
     const pesoInput = document.getElementById('imc-peso');
     const alturaInput = document.getElementById('imc-altura');
