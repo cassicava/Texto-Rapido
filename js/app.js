@@ -27,20 +27,8 @@ btnBack.addEventListener('click', () => {
     }
 });
 
-const welcomeMessages = [
-    'Bom plantão!',
-    'Beba água!',
-    'Salve os textos!',
-    'Café salva vidas!',
-    'Mais uma ficha?',
-    'Respira fundo!'
-];
-
 window.onload = () => {
     const splash = document.getElementById('welcome-splash');
-    const msgElement = document.getElementById('welcome-text');
-
-    msgElement.innerHTML = `${welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)]}<br><span class="welcome-subtitle">App de Textos Rápidos</span>`;
 
     setTimeout(() => {
         splash.classList.add('fade-out');
