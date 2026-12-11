@@ -157,7 +157,6 @@ body {
 .header-actions .glow-wrapper:hover::before,
 .settings-actions .glow-wrapper:hover::before,
 .app-footer .glow-wrapper:hover::before,
-.pix-area .glow-wrapper:hover::before,
 .inline-create-inner .glow-wrapper:hover::before,
 .rapido-generate-wrap:hover::before {
     opacity: 0.8;
@@ -185,7 +184,6 @@ body {
 .header-actions .glow-inner,
 .settings-actions .glow-inner,
 .app-footer .glow-inner,
-.pix-area .glow-inner,
 .inline-create-inner .glow-inner,
 .rapido-generate-wrap .glow-inner {
     border: 2px solid rgba(0, 0, 0, 0.18);

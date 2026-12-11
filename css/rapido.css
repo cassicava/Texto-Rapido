@@ -221,10 +221,12 @@
     text-align: center;
 }
 
-/* Botão Gerar e Copiar: padrão normal, hover suave e homogêneo */
+/* Botão Gerar e Copiar: cor dinâmica (Verde para Rotina, Amarelo/Laranja para Exames) */
 .rapido-generate-wrap {
     width: 100%;
     max-width: 360px;
+    --btn-hover-bg: rgba(52, 199, 89, 0.14);
+    --btn-hover-color: #145a25;
 }
 
 .rapido-generate-btn {
@@ -233,9 +235,10 @@
     font-size: 1.15rem;
     background: transparent !important;
     color: var(--text-main) !important;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .rapido-generate-wrap:hover .rapido-generate-btn {
-    background: rgba(255, 149, 0, 0.12) !important;
-    color: #5c3400 !important;
+    background: var(--btn-hover-bg) !important;
+    color: var(--btn-hover-color) !important;
 }

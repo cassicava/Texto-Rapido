@@ -71,10 +71,3 @@ if (images.length > 0 && caption) {
         caption.innerText = captionsText[currentImgIndex];
     }, 4000);
 }
-
-window.copyPix = function() {
-    const input = document.getElementById('pix-key-input');
-    input.select();
-    input.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(input.value);
-};
