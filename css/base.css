@@ -345,44 +345,20 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
 }
 
 .welcome-emoji {
-    font-size: 3.8rem;
+    font-size: 5.5rem;
     line-height: 1;
-    filter: drop-shadow(0 0 16px rgba(0, 122, 255, 0.4));
+    filter: drop-shadow(0 0 18px rgba(0, 122, 255, 0.35));
     animation: emojiBounce 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-#welcome-text {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--text-main);
-    opacity: 0;
-    transform: translateY(10px);
-    animation: fadeInText 0.5s ease-out 0.2s forwards;
-    text-align: center;
-    padding: 0 20px;
-    line-height: 1.35;
-}
-
-.welcome-subtitle {
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    display: inline-block;
-    margin-top: 4px;
 }
 
 @keyframes emojiBounce {
     0% { transform: scale(0); opacity: 0; }
     60% { transform: scale(1.2); opacity: 1; }
     100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes fadeInText {
-    to { opacity: 1; transform: translateY(0); }
 }
 
 .welcome-splash.fade-out {
